@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - TaskFlow</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-shell">
+      <aside class="auth-brand">
+        <div class="brand-logo">Task<span>Flow</span></div>
+        <div class="brand-copy">
+          <h2>Welcome back.</h2>
+          <p>
+            Keep your day organized, focused and productive. Your tasks are
+            waiting for you.
+          </p>
+        </div>
+        <div class="brand-points">
+          <div><b>✓</b> Simple task management</div>
+          <div><b>✓</b> Track your progress</div>
+          <div><b>✓</b> Stay on top of your goals</div>
+        </div>
+      </aside>
+      <main class="auth-content">
+        <div class="auth-card">
+          <h1>Sign in</h1>
+          <p class="auth-subtitle">Login to manage your daily tasks</p>
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="email">Email address</label
+              ><input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label
+              ><input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+            <button type="submit" class="primary-btn">Login to TaskFlow</button>
+          </form>
+          <p id="loginMessage" class="message"></p>
+          <p class="auth-link">
+            Don't have an account? <a href="signupForm.html">Create account</a>
+          </p>
+        </div>
+      </main>
+    </div>
+    <script src="loginForm.js"></script>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - TaskFlow</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="dashboard-page">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Task<span>Flow</span></div>
+      <div class="sidebar-section">Workspace</div>
+      <nav class="side-menu">
+        <a href="dashboard.html" class="active"
+          ><span class="menu-icon">⌂</span><span>Dashboard</span></a
+        >
+        <a href="#tasks"
+          ><span class="menu-icon">✓</span><span>My Tasks</span></a
+        >
+        <a href="#pending" data-side-filter="pending"
+          ><span class="menu-icon">◷</span><span>Pending</span></a
+        >
+        <a href="#completed" data-side-filter="completed"
+          ><span class="menu-icon">★</span><span>Completed</span></a
+        >
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <strong id="sidebarUser">User</strong><small>TaskFlow member</small>
+        </div>
+        <nav class="side-menu">
+          <button id="sidebarLogout">
+            <span class="menu-icon">↪</span><span>Logout</span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            id="sidebarToggle"
+            class="sidebar-toggle"
+            aria-label="Toggle sidebar"
+            title="Toggle sidebar"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <div class="topbar-title">Workspace / <strong>Dashboard</strong></div>
+        </div>
+        <div class="topbar-right">
+          <div class="avatar" id="userAvatar">U</div>
+          <span class="topbar-user" id="welcomeUser">Hello!</span
+          ><button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+      </header>
+      <main class="dashboard" id="tasks">
+        <p class="small-heading">MY WORKSPACE</p>
+        <h1>My Tasks</h1>
+        <p class="description">
+          Organize your work, track progress, and get things done.
+        </p>
+        <section class="stats">
+          <div class="stat-card">
+            <span>Total Tasks</span><strong id="totalTasks">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Pending</span><strong id="pendingTasks">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Completed</span><strong id="completedTasks">0</strong>
+          </div>
+        </section>
+        <section class="add-task">
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="What needs to be done today?"
+          /><button id="addTaskBtn">＋ Add Task</button>
+        </section>
+        <div class="filters">
+          <button class="filter active" data-filter="all">All Tasks</button
+          ><button class="filter" data-filter="pending">Pending</button
+          ><button class="filter" data-filter="completed">Completed</button>
+        </div>
+        <p id="dashboardMessage" class="message dashboard-message"></p>
+        <section id="taskList"></section>
+      </main>
+    </div>
+
+    <div id="editModal" class="modal">
+      <div class="modal-box">
+        <h2>Edit Task</h2>
+        <p>Update your task and save the changes.</p>
+        <input type="text" id="editTaskInput" placeholder="Task title" />
+        <div class="modal-buttons">
+          <button id="cancelEdit" class="cancel-btn">Cancel</button
+          ><button id="saveEdit" class="save-btn">Save Changes</button>
+        </div>
+      </div>
+    </div>
+    <div id="deleteModal" class="modal">
+      <div class="modal-box">
+        <h2>Delete Task?</h2>
+        <p>This task will be removed from your task list.</p>
+        <div class="modal-buttons">
+          <button id="cancelDelete" class="cancel-btn">Cancel</button
+          ><button id="confirmDelete" class="delete-confirm">
+            Delete Task
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
